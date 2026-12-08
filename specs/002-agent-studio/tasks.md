@@ -10,5 +10,5 @@
 | T005 | Implementar orquestador determinista | T003 | pruebas de workflow | done |
 | T006 | Implementar API y aprobaciones | T004, T005 | pruebas HTTP | done |
 | T007 | Implementar UI de proyectos y ejecuciones | T006 | build y página `/studio` | done |
-| T008 | Ejecutar revisión de seguridad y gates | T006, T007 | reporte de revisión | bloqueada |
-| T009 | Validar y preparar merge | T008 | reporte de validación | bloqueada |
+| T008 | Ejecutar revisión de seguridad y gates | T006, T007 | auditoría NuGet y build | done |
+| T009 | Validar y preparar merge | T008 | tests, API y UI | done |
