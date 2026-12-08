@@ -2,7 +2,7 @@
 
 | ID | Tarea | Dependencia | Verificación | Estado |
 |---|---|---|---|---|
-| T001 | Aprobar spec y criterios de aceptación | — | PR aprobada | todo |
+| T001 | Aprobar spec y criterios de aceptación | — | PR #7 aprobada y fusionada | done |
 | T002 | Crear solución y proyectos Clean Architecture | T001 | `dotnet build` | bloqueada |
 | T003 | Implementar entidad y reglas de dominio | T002 | pruebas unitarias | bloqueada |
 | T004 | Implementar casos de uso y puertos | T003 | pruebas de aplicación | bloqueada |

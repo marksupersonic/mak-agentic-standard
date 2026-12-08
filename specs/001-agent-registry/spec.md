@@ -1,6 +1,6 @@
 # Agent Registry
 
-**Estado:** propuesta para aprobación  
+**Estado:** aprobada
 **Versión:** 0.1.0  
 **Workflow:** feature
 
@@ -57,6 +57,6 @@ Reglas:
 
 ## Aprobación
 
-- Aprobador: pendiente
-- Fecha: pendiente
-- PR: pendiente
+- Aprobador: @macosfetabasco
+- Fecha: 2026-12-08
+- PR: #7 — https://github.com/marksupersonic/mak-agentic-standard/pull/7
