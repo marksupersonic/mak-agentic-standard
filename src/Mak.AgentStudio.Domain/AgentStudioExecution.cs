@@ -37,6 +37,22 @@ public sealed class AgentStudioExecution
         return new AgentStudioExecution(Guid.NewGuid(), projectId, workflow.Trim(), agentId, stages);
     }
 
+    public static AgentStudioExecution Rehydrate(Guid id, Guid projectId, string workflow, Guid agentId,
+        IReadOnlyList<string> stages, ExecutionStatus status, int iteration, string? approvalActor,
+        IEnumerable<string> completedStages, IEnumerable<ExecutionEvidence> evidence, IEnumerable<ExecutionLog> logs)
+    {
+        var execution = new AgentStudioExecution(id, projectId, workflow, agentId, stages)
+        {
+            Status = status,
+            Iteration = iteration,
+            ApprovalActor = approvalActor
+        };
+        execution._completedStages.AddRange(completedStages);
+        execution._evidence.AddRange(evidence);
+        execution._logs.AddRange(logs);
+        return execution;
+    }
+
     public void Approve(string actor)
     {
         if (string.IsNullOrWhiteSpace(actor)) throw new ArgumentException("Approval actor is required.", nameof(actor));
