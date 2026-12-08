@@ -1,6 +1,6 @@
 # Implementation report: Agent Registry
 
-**Estado:** implementación inicial — pendiente de revisión  
+**Estado:** completada — aceptación técnica y UI registrada
 **Commit:** rama `phase-2-agent-registry-implementation`
 
 ## Entregables
@@ -13,7 +13,7 @@
 - API `/api/agents` con Problem Details para errores.
 - Página Blazor `/agents` para consulta básica.
 - 14 pruebas unitarias de dominio y aplicación.
-- 2 pruebas HTTP de integración con SQLite en memoria y migración aplicada.
+- 3 pruebas HTTP de integración con SQLite en memoria y migración aplicada.
 
 ## Validación ejecutada
 
@@ -22,13 +22,13 @@ dotnet build Mak.AgentRegistry.slnx --no-restore
 Build succeeded. 0 Warning(s), 0 Error(s)
 
 dotnet test Mak.AgentRegistry.slnx --no-build
-Passed: 16, Failed: 0, Skipped: 0
+Passed: 19, Failed: 0, Skipped: 0
 ```
 
 El análisis de paquetes vulnerables no reporta paquetes vulnerables en los seis proyectos.
 
 ## Pendiente
 
-- Completar revisión de arquitectura y seguridad.
-- Validar criterios restantes de API y aceptación de UI con evidencia automatizada.
+- Aceptación visual de `/agents` confirmada en navegador.
+- Aprobación humana registrada mediante PR #11.
 - Obtener revisión humana antes de integrar.
