@@ -1,0 +1,23 @@
+version: 0.1.0
+resource: agent
+fields:
+  id: {type: uuid, required: true, immutable: true}
+  name: {type: string, required: true, max_length: 100, unique: case_insensitive}
+  version: {type: string, required: true, max_length: 30}
+  role: {type: string, required: true, max_length: 100}
+  objective: {type: string, required: true, max_length: 1000}
+  capabilities: {type: list<string>, required: true, unique: true}
+  permissions: {type: list<string>, required: true, unique: true}
+  status: {type: enum, values: [Draft, Active, Inactive], required: true}
+operations:
+  create: {input: CreateAgentRequest, output: AgentDto, success: 201}
+  get: {input: AgentId, output: AgentDto, missing: 404}
+  list: {input: AgentQuery, output: list<AgentDto>, success: 200}
+  update: {input: UpdateAgentRequest, output: AgentDto, success: 200}
+  activate: {input: AgentId, output: AgentDto, success: 200, invalid_transition: 409}
+  deactivate: {input: AgentId, output: AgentDto, success: 200, invalid_transition: 409}
+errors:
+  validation: 400
+  duplicate_name: 409
+  not_found: 404
+  invalid_transition: 409
