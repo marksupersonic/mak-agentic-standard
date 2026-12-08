@@ -1,9 +1,9 @@
-# PLAN.md — MAK Agentic Standard y MAK Agent Studio
+# PLAN.md — LAANI Agentic Standard y LAANI Agent Studio
 
 **Versión:** 0.1.0-draft  
 **Estado:** plan maestro pendiente de ejecución  
 **Idioma operativo:** español; nombres de código y artefactos técnicos en inglés cuando convenga  
-**Primer objetivo:** construir `mak-agentic-standard v0.1.0` antes de iniciar `MAK Agent Studio`
+**Primer objetivo:** construir `laani-agentic-standard v0.1.0` antes de iniciar `LAANI Agent Studio`
 
 ## 1. Propósito
 
@@ -11,8 +11,8 @@ Este documento define el plan de implementación de una arquitectura de desarrol
 
 El plan separa dos productos:
 
-1. **MAK Agentic Standard:** repositorio de estándares, constitución, contratos de agentes, workflows, plantillas y skills reutilizables.
-2. **MAK Agent Studio:** aplicación posterior para registrar, configurar, ejecutar y supervisar agentes y workflows.
+1. **LAANI Agentic Standard:** repositorio de estándares, constitución, contratos de agentes, workflows, plantillas y skills reutilizables.
+2. **LAANI Agent Studio:** aplicación posterior para registrar, configurar, ejecutar y supervisar agentes y workflows.
 
 La primera versión no pretende construir una plataforma autónoma completa. Pretende demostrar un flujo controlado de especificación → planificación → implementación → pruebas → revisión, con aprobación humana en los puntos críticos.
 
@@ -33,7 +33,7 @@ La constitución de referencia para `.specify/memory/constitution.md` es la sigu
 
 ## 3. Arquitectura objetivo
 
-La arquitectura conceptual es **MAK Agentic Development Architecture (MADA)** y combina:
+La arquitectura conceptual es **LAANI Agentic Development Architecture (LADA)** y combina:
 
 - desarrollo dirigido por especificaciones (SDD);
 - Clean Architecture;
@@ -71,7 +71,7 @@ En el MVP los workflows serán principalmente secuenciales y deterministas. La d
 
 **Tareas:**
 
-- crear `mak-agentic-standard`;
+- crear `laani-agentic-standard`;
 - registrar las decisiones iniciales en `docs/adr/`;
 - definir convenciones de nombres, versionado y revisión;
 - documentar prerrequisitos de .NET, Git, Spec Kit y Codex;
@@ -81,7 +81,7 @@ En el MVP los workflows serán principalmente secuenciales y deterministas. La d
 
 **Quality Gate:** una persona puede entender el propósito, el flujo y la forma de contribuir sin depender de contexto oral.
 
-### Fase 1 — MAK Agentic Standard v0.1.0
+### Fase 1 — LAANI Agentic Standard v0.1.0
 
 **Objetivo:** producir el estándar reutilizable que gobernará cualquier proyecto piloto.
 
@@ -94,7 +94,7 @@ En el MVP los workflows serán principalmente secuenciales y deterministas. La d
 - documentar el uso de Spec Kit con Codex;
 - añadir ejemplos mínimos, sin credenciales ni dependencias propietarias.
 
-**Entregables:** `mak-agentic-standard v0.1.0`, changelog, documentación y suite de validación documental.
+**Entregables:** `laani-agentic-standard v0.1.0`, changelog, documentación y suite de validación documental.
 
 **Quality Gate:** todos los artefactos son consistentes entre sí; los permisos declarados son verificables; una ejecución piloto puede producir evidencia de cada etapa.
 
@@ -125,7 +125,7 @@ Evaluar sólo después del MVP: Redis para working memory, SQL Server para histo
 ## 5. Estructura del repositorio estándar
 
 ```text
-mak-agentic-standard/
+laani-agentic-standard/
 ├── AGENTS.md
 ├── README.md
 ├── CHANGELOG.md
@@ -184,7 +184,7 @@ Project/
 └── .github/workflows/
 ```
 
-`.agents`, `.skills` y `.workflows` son convenciones de MAK; no deben presentarse como mecanismos universales de descubrimiento. El runtime debe cargar explícitamente los archivos autorizados.
+`.agents`, `.skills` y `.workflows` son convenciones de LAANI; no deben presentarse como mecanismos universales de descubrimiento. El runtime debe cargar explícitamente los archivos autorizados.
 
 ## 6. Los cinco agentes del MVP
 
@@ -292,7 +292,7 @@ Un quality gate fallido bloquea la siguiente fase. El límite inicial es de tres
 
 ### Entregables de Fase 1
 
-- repositorio `mak-agentic-standard`;
+- repositorio `laani-agentic-standard`;
 - `AGENTS.md` y `README.md`;
 - constitución v0.1.0;
 - cinco definiciones de agente;
@@ -326,7 +326,7 @@ La ausencia de estos componentes es intencional. Sólo se incorporan después de
 
 Lee completamente este archivo antes de actuar. Inspecciona el repositorio y el entorno; no asumas que existen herramientas, versiones o integraciones. No modifiques repositorios ajenos al alcance.
 
-Ejecuta las fases en orden. Comienza por Fase 0 y Fase 1: crea y valida `mak-agentic-standard v0.1.0` antes de iniciar Agent Studio. Mantén el progreso, decisiones, riesgos y bloqueos en los artefactos correspondientes.
+Ejecuta las fases en orden. Comienza por Fase 0 y Fase 1: crea y valida `laani-agentic-standard v0.1.0` antes de iniciar Agent Studio. Mantén el progreso, decisiones, riesgos y bloqueos en los artefactos correspondientes.
 
 Antes de cada cambio relevante:
 

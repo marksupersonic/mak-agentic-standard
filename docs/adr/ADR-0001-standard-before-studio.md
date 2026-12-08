@@ -9,7 +9,7 @@ Construir Agent Studio antes de validar los contratos, workflows y quality gates
 
 ## Decisión
 
-Construir y validar primero `mak-agentic-standard v0.1.0`; Agent Studio queda fuera hasta completar sus quality gates.
+Construir y validar primero `laani-agentic-standard v0.1.0`; Agent Studio queda fuera hasta completar sus quality gates.
 
 ## Consecuencias
 
