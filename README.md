@@ -1,4 +1,4 @@
-# LAANI Agentic Standard
+# MAK Agentic Standard
 
 Estándar reutilizable para desarrollo de software asistido por agentes, basado en especificaciones, Clean Architecture, permisos explícitos, quality gates y supervisión humana.
 
