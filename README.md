@@ -4,7 +4,7 @@ Estándar reutilizable para desarrollo de software asistido por agentes, basado 
 
 ## Estado
 
-Versión objetivo: `0.1.0` (draft). El repositorio se encuentra en **Fase 1 — Estándar reutilizable**. Consulta [`PLAN.md`](PLAN.md) para el alcance completo y el roadmap.
+Versión: `0.1.0`. El repositorio se encuentra en **Fase 1 — Estándar reutilizable**. Consulta [`PLAN.md`](PLAN.md) para el alcance completo y el roadmap.
 
 ## Principios
 
