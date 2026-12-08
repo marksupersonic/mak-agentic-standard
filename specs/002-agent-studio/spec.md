@@ -1,6 +1,6 @@
 # Agent Studio mínimo
 
-**Estado:** propuesta para aprobación  
+**Estado:** aprobada — PR #12
 **Versión:** 0.1.0  
 **Workflow:** feature
 
@@ -51,6 +51,6 @@ Crear un Agent Studio mínimo que permita:
 
 ## Aprobación
 
-- Aprobador: pendiente
-- Fecha: pendiente
-- PR: pendiente
+- Aprobador: @macosfetabasco
+- Fecha: 2026-12-08
+- PR: https://github.com/marksupersonic/mak-agentic-standard/pull/12
