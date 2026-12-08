@@ -1,6 +1,6 @@
 # ADR-0005: Posponer infraestructura de escalamiento
 
-- **Estado:** propuesta para aprobación
+- **Estado:** aceptada
 - **Fecha:** 2026-12-08
 
 ## Decisión
