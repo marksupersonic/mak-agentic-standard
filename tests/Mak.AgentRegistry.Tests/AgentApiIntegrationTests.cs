@@ -66,6 +66,21 @@ public sealed class AgentApiIntegrationTests : IClassFixture<AgentApiFactory>
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
     }
+
+    [Fact]
+    public async Task Update_then_list_by_status_returns_updated_agent()
+    {
+        var create = await _client.PostAsJsonAsync("/api/agents", new CreateAgentRequest("Update API Agent", "0.1.0", "Developer", "Initial objective.", ["coding"], ["src/**"]));
+        var agent = await create.Content.ReadFromJsonAsync<AgentDto>();
+        var update = await _client.PutAsJsonAsync($"/api/agents/{agent!.Id}", new UpdateAgentRequest("Updated API Agent", "0.2.0", "Architect", "Updated objective.", ["design"], ["docs/**"]));
+        var list = await _client.GetFromJsonAsync<IReadOnlyList<AgentDto>>("/api/agents?status=Draft");
+
+        Assert.Equal(HttpStatusCode.OK, update.StatusCode);
+        var updated = await update.Content.ReadFromJsonAsync<AgentDto>();
+        Assert.Equal(agent.Id, updated!.Id);
+        Assert.Equal("Updated API Agent", updated.Name);
+        Assert.Contains(list!, item => item.Id == agent.Id && item.Version == "0.2.0");
+    }
 }
 
 public sealed class AgentApiFactory : WebApplicationFactory<Program>, IDisposable
