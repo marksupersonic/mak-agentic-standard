@@ -359,7 +359,7 @@ Estas decisiones fueron formalizadas como ADRs aceptadas y aprobadas durante la 
 |---|---|---|
 | 0 — Preparación | Completada | PR #2, PR #3, constitución y ADRs aceptados |
 | 1 — Standard v0.1.0 | Completada | PR #5, reporte de validación y release `0.1.0` |
-| 2 — Agent Registry | Pendiente | spec, código, pruebas y revisión |
+| 2 — Agent Registry | En progreso | spec, código, pruebas y revisión |
 | 3 — Agent Studio mínimo | Pendiente | runtime supervisable y gates |
 | 4 — Escalamiento | Fuera del MVP | ADR y necesidad demostrada |
 
