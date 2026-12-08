@@ -1,0 +1,19 @@
+name: refactoring
+version: 0.1.0
+trigger: approved-refactoring-scope
+steps:
+  - id: assess
+    agent: architect-agent
+    output: [scope, invariants, risk-assessment]
+  - id: approve
+    actor: human
+  - id: refactor
+    agent: developer-agent
+    output: [source-code, tests]
+  - id: verify
+    agent: qa-agent
+    output: [test-results, invariant-check]
+  - id: review-and-integrate
+    actor: human
+quality_gates: [approved-scope, behavior-preserved, tests-pass, human-review]
+max_correction_iterations: 3
