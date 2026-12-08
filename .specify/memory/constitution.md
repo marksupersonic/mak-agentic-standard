@@ -1,4 +1,4 @@
-# LAANI Agentic Standard Constitution
+# MAK Agentic Standard Constitution
 
 **Versión:** 0.1.0-draft  
 **Estado:** propuesta para aprobación humana

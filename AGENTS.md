@@ -2,7 +2,7 @@
 
 ## Propósito
 
-Este repositorio contiene el estándar reutilizable de desarrollo asistido por agentes de LAANI. El plan maestro es [`PLAN.md`](PLAN.md); debe leerse antes de modificar el repositorio.
+Este repositorio contiene el estándar reutilizable de desarrollo asistido por agentes de MAK. El plan maestro es [`PLAN.md`](PLAN.md); debe leerse antes de modificar el repositorio.
 
 ## Reglas obligatorias
 
