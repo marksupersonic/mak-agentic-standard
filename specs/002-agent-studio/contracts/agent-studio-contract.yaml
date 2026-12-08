@@ -1,0 +1,21 @@
+version: 0.1.0
+resources:
+  project: [id, name, description, status, created_at]
+  execution: [id, project_id, workflow, agent_id, status, iteration, started_at, completed_at]
+  approval: [id, execution_id, stage, actor, decision, reason, created_at]
+  evidence: [id, execution_id, stage, type, summary, uri, created_at]
+states: [Draft, PendingApproval, Running, Blocked, Succeeded, Failed]
+limits:
+  max_correction_iterations: 3
+  secrets_in_logs: false
+operations:
+  create_project: {success: 201}
+  create_execution: {success: 201, requires_approved_workflow: true}
+  approve_stage: {success: 200, actor: human}
+  advance_execution: {success: 200, sequential: true}
+  get_execution: {success: 200, missing: 404}
+errors:
+  invalid_transition: 409
+  unauthorized: 403
+  missing_approval: 409
+  iteration_limit: 409
