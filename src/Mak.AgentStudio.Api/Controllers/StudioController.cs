@@ -42,4 +42,12 @@ public sealed class StudioController(StudioService service) : ControllerBase
         try { return Ok(await service.GetExecutionAsync(id, cancellationToken)); }
         catch (ExecutionNotFoundException ex) { return NotFound(new ProblemDetails { Title = ex.Message }); }
     }
+
+    [HttpPost("executions/{id:guid}/run")]
+    public async Task<ActionResult<AgentStudioExecution>> Run(Guid id, CancellationToken cancellationToken)
+    {
+        try { return Ok(await service.RunExecutionAsync(id, cancellationToken)); }
+        catch (ExecutionNotFoundException ex) { return NotFound(new ProblemDetails { Title = ex.Message }); }
+        catch (InvalidOperationException ex) { return Conflict(new ProblemDetails { Title = ex.Message }); }
+    }
 }

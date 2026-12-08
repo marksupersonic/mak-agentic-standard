@@ -7,6 +7,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 builder.Services.AddScoped<StudioService>();
+builder.Services.AddScoped<IWorkflowExecutor, DeterministicWorkflowExecutor>();
 builder.Services.AddStudioInfrastructure(builder.Configuration);
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();

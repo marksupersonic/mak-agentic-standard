@@ -2,7 +2,7 @@ using Mak.AgentStudio.Domain;
 
 namespace Mak.AgentStudio.Application;
 
-public sealed class StudioService(IStudioRepository repository)
+public sealed class StudioService(IStudioRepository repository, IWorkflowExecutor? executor = null)
 {
     public async Task<Project> CreateProjectAsync(string name, string description, CancellationToken cancellationToken = default)
     {
@@ -31,6 +31,15 @@ public sealed class StudioService(IStudioRepository repository)
 
     public async Task<AgentStudioExecution> GetExecutionAsync(Guid executionId, CancellationToken cancellationToken = default) =>
         await repository.GetExecutionAsync(executionId, cancellationToken) ?? throw new ExecutionNotFoundException(executionId);
+
+    public async Task<AgentStudioExecution> RunExecutionAsync(Guid executionId, CancellationToken cancellationToken = default)
+    {
+        var execution = await GetExecutionAsync(executionId, cancellationToken);
+        if (execution.Status != ExecutionStatus.Running) throw new InvalidOperationException("Only approved running executions can be executed.");
+        await (executor ?? new DeterministicWorkflowExecutor()).ExecuteAsync(execution, cancellationToken);
+        await repository.SaveChangesAsync(cancellationToken);
+        return execution;
+    }
 }
 
 public sealed class ProjectNotFoundException(Guid id) : Exception($"Project '{id}' was not found.");
