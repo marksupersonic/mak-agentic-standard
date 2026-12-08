@@ -104,7 +104,7 @@ En el MVP los workflows serán principalmente secuenciales y deterministas. La d
 
 **Alcance funcional:** crear, consultar, actualizar, activar y desactivar agentes; mostrar nombre, versión, rol, capacidades, permisos y estado.
 
-**Stack inicial:** .NET 10, ASP.NET Core, Blazor, Radzen, EF Core, SQL Server y xUnit. Confirmar disponibilidad real de versiones antes de fijarlas en código.
+**Stack objetivo:** .NET 10, ASP.NET Core, Blazor, Radzen, EF Core y xUnit. Para el MVP se adoptó SQLite como persistencia local, conforme a ADR-0006; SQL Server queda como opción de evolución y no es un requisito del MVP.
 
 **Quality Gate:** la funcionalidad se implementa desde una spec, pasa pruebas, satisface las reglas de arquitectura y tiene revisión humana.
 
@@ -364,3 +364,5 @@ Estas decisiones fueron formalizadas como ADRs aceptadas y aprobadas durante la 
 | 4 — Escalamiento | Fuera del MVP | ADR y necesidad demostrada |
 
 **Regla de cierre:** no marcar una fase como completada sólo porque sus archivos fueron creados; debe existir evidencia de validación y aprobación.
+
+**Nota de cierre del MVP:** las Fases 0–3 están completadas y cuentan con aprobación o validación documentada en `docs/approvals/phase-0-approval.md` y `docs/validation/phase-{1,2,3}-validation.md`. La Fase 4 no está pendiente de implementación del MVP: es una línea de evolución posterior.
