@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Mak.AgentRegistry.Api/Mak.AgentRegistry.Api.csproj" />
+    <Project Path="src/Mak.AgentRegistry.Application/Mak.AgentRegistry.Application.csproj" />
+    <Project Path="src/Mak.AgentRegistry.Domain/Mak.AgentRegistry.Domain.csproj" />
+    <Project Path="src/Mak.AgentRegistry.Infrastructure/Mak.AgentRegistry.Infrastructure.csproj" />
+    <Project Path="src/Mak.AgentRegistry.Web/Mak.AgentRegistry.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Mak.AgentRegistry.Tests/Mak.AgentRegistry.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,48 @@
+@page "/agents"
+@using Mak.AgentRegistry.Application
+@inject IHttpClientFactory HttpClientFactory
+
+<PageTitle>Agents</PageTitle>
+
+<h1>Agent Registry</h1>
+<p>Registered agents and their current status.</p>
+
+@if (_agents is null)
+{
+    <p><em>Loading...</em></p>
+}
+else if (_agents.Count == 0)
+{
+    <p>No agents registered.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr><th>Name</th><th>Version</th><th>Role</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+        @foreach (var agent in _agents)
+        {
+            <tr><td>@agent.Name</td><td>@agent.Version</td><td>@agent.Role</td><td>@agent.Status</td></tr>
+        }
+        </tbody>
+    </table>
+}
+
+@code {
+    private IReadOnlyList<AgentDto>? _agents;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            var client = HttpClientFactory.CreateClient("AgentRegistryApi");
+            _agents = await client.GetFromJsonAsync<IReadOnlyList<AgentDto>>("api/agents") ?? [];
+        }
+        catch (HttpRequestException)
+        {
+            _agents = [];
+        }
+    }
+}
