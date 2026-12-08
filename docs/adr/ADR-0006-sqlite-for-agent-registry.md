@@ -1,6 +1,6 @@
 # ADR-0006: Usar SQLite para Agent Registry MVP
 
-- **Estado:** propuesta para aprobación
+- **Estado:** aceptada — aprobada en la PR #9
 - **Fecha:** 2026-12-08
 
 ## Contexto

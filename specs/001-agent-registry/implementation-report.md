@@ -13,6 +13,7 @@
 - API `/api/agents` con Problem Details para errores.
 - Página Blazor `/agents` para consulta básica.
 - 14 pruebas unitarias de dominio y aplicación.
+- 2 pruebas HTTP de integración con SQLite en memoria y migración aplicada.
 
 ## Validación ejecutada
 
@@ -21,14 +22,13 @@ dotnet build Mak.AgentRegistry.slnx --no-restore
 Build succeeded. 0 Warning(s), 0 Error(s)
 
 dotnet test Mak.AgentRegistry.slnx --no-build
-Passed: 14, Failed: 0, Skipped: 0
+Passed: 16, Failed: 0, Skipped: 0
 ```
 
 El análisis de paquetes vulnerables no reporta paquetes vulnerables en los seis proyectos.
 
 ## Pendiente
 
-- Ejecutar integración contra una base SQLite temporal controlada.
 - Completar revisión de arquitectura y seguridad.
-- Validar criterios HTTP y aceptación de UI con evidencia automatizada.
+- Validar criterios restantes de API y aceptación de UI con evidencia automatizada.
 - Obtener revisión humana antes de integrar.
