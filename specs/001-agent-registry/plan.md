@@ -12,7 +12,7 @@ AgentRegistry.Infrastructure
 AgentRegistry.Api / AgentRegistry.Web
 ```
 
-El dominio contiene entidad, estados y reglas de transición. Application contiene casos de uso y puertos. Infrastructure implementa EF Core y SQL Server. API expone HTTP; Web consume casos de uso mediante un adaptador autorizado.
+El dominio contiene entidad, estados y reglas de transición. Application contiene casos de uso y puertos. Infrastructure implementa EF Core y SQLite. API expone HTTP; Web consume casos de uso mediante un adaptador autorizado.
 
 ## Contratos
 

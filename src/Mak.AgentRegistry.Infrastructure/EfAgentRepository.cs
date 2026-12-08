@@ -25,7 +25,7 @@ public static class InfrastructureRegistration
 {
     public static IServiceCollection AddAgentRegistryInfrastructure(this IServiceCollection services, IConfiguration configuration)
     {
-        services.AddDbContext<AgentDbContext>(options => options.UseSqlServer(configuration.GetConnectionString("AgentRegistry") ?? "Server=(localdb)\\mssqllocaldb;Database=MakAgentRegistry;Trusted_Connection=True;"));
+        services.AddDbContext<AgentDbContext>(options => options.UseSqlite(configuration.GetConnectionString("AgentRegistry") ?? "Data Source=mak-agent-registry.db"));
         services.AddScoped<IAgentRepository, EfAgentRepository>();
         return services;
     }

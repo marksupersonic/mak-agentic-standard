@@ -10,7 +10,7 @@ MAK necesita un registro mínimo y auditable de agentes para almacenar su identi
 
 ## Alcance
 
-Incluye una aplicación web .NET 10 con Clean Architecture que permita crear, consultar, actualizar, activar y desactivar agentes. Incluye persistencia SQL Server mediante EF Core, API HTTP, interfaz Blazor y pruebas unitarias e integración.
+Incluye una aplicación web .NET 10 con Clean Architecture que permita crear, consultar, actualizar, activar y desactivar agentes. Incluye persistencia SQLite mediante EF Core, API HTTP, interfaz Blazor y pruebas unitarias e integración.
 
 ## Fuera de alcance
 
