@@ -24,4 +24,4 @@ Este repositorio contiene el estándar reutilizable de desarrollo asistido por a
 
 ## Alcance actual
 
-El repositorio está en Fase 0. No crear todavía Agent Studio ni un runtime de agentes. Registrar bloqueos y decisiones en los artefactos correspondientes.
+La Fase 0 está cerrada y el repositorio inicia Fase 1. No crear todavía Agent Studio ni un runtime de agentes. Registrar bloqueos y decisiones en los artefactos correspondientes.

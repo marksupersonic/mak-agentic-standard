@@ -1,7 +1,7 @@
 # MAK Agentic Standard Constitution
 
 **Versión:** 0.1.0-draft  
-**Estado:** propuesta para aprobación humana
+**Estado:** aceptada — aprobación registrada en las PR #2 y #3
 
 ## Principios
 

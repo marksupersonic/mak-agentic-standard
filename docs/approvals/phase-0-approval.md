@@ -28,4 +28,4 @@
 - Commit base: `cb54400`.
 - Backup previo: `/Users/mark/dev/2026/backups/agentic-standard-before-phase0-approval-20261208-122839.tar.gz`.
 
-Tras la aprobación y fusión de esta PR, actualizar el estado de la constitución, los ADRs y Fase 0 en `PLAN.md`.
+La aprobación fue registrada en la PR #2 y el cierre documental en la PR #3.

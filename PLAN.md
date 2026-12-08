@@ -351,13 +351,13 @@ No avances si un gate está fallando. No inventes credenciales, requisitos, endp
 - **ADR-0004:** mantener el núcleo independiente del proveedor de IA.
 - **ADR-0005:** posponer Redis, RabbitMQ, vector store, microservicios y acceso productivo hasta que exista necesidad demostrada.
 
-Estas decisiones son propuestas iniciales. Deben convertirse en ADRs formales y recibir aprobación durante la Fase 0.
+Estas decisiones fueron formalizadas como ADRs aceptadas y aprobadas durante la Fase 0 mediante las PR #2 y #3.
 
 ## 14. Estado del plan
 
 | Fase | Estado | Evidencia requerida |
 |---|---|---|
-| 0 — Preparación | Pendiente | repositorio, ADRs y prerrequisitos |
+| 0 — Preparación | Completada | PR #2, PR #3, constitución y ADRs aceptados |
 | 1 — Standard v0.1.0 | Pendiente | artefactos, contratos y validación |
 | 2 — Agent Registry | Pendiente | spec, código, pruebas y revisión |
 | 3 — Agent Studio mínimo | Pendiente | runtime supervisable y gates |

@@ -1,6 +1,6 @@
 # ADR-0002: Cinco agentes con roles explícitos
 
-- **Estado:** propuesta para aprobación
+- **Estado:** aceptada
 - **Fecha:** 2026-12-08
 
 ## Decisión

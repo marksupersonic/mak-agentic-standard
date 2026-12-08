@@ -1,6 +1,6 @@
 # ADR-0001: Construir primero el estándar reutilizable
 
-- **Estado:** propuesta para aprobación
+- **Estado:** aceptada
 - **Fecha:** 2026-12-08
 
 ## Contexto
