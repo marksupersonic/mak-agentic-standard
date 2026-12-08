@@ -1,0 +1,19 @@
+name: bugfix
+version: 0.1.0
+trigger: reproducible-defect
+steps:
+  - id: reproduce-and-scope
+    agent: qa-agent
+    output: [reproduction, acceptance-criteria]
+  - id: approve
+    actor: human
+  - id: fix
+    agent: developer-agent
+    output: [source-code, regression-test]
+  - id: verify
+    agent: qa-agent
+    output: [regression-results]
+  - id: review-and-integrate
+    actor: human
+quality_gates: [reproducible-defect, regression-test, tests-pass, human-review]
+max_correction_iterations: 3

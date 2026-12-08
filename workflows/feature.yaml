@@ -1,0 +1,22 @@
+name: feature
+version: 0.1.0
+trigger: approved-specification
+steps:
+  - id: plan
+    agent: architect-agent
+    output: [plan, contracts, risks]
+  - id: approve-plan
+    actor: human
+  - id: implement
+    agent: developer-agent
+    output: [source-code, tests, implementation-report]
+  - id: verify
+    agent: qa-agent
+    output: [test-results, acceptance-matrix]
+  - id: review
+    agent: reviewer-agent
+    output: [review-report]
+  - id: integrate
+    actor: human
+quality_gates: [approved-specification, build-success, tests-pass, human-review]
+max_correction_iterations: 3
