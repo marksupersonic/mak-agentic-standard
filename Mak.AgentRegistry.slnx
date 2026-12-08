@@ -5,8 +5,10 @@
     <Project Path="src/Mak.AgentRegistry.Domain/Mak.AgentRegistry.Domain.csproj" />
     <Project Path="src/Mak.AgentRegistry.Infrastructure/Mak.AgentRegistry.Infrastructure.csproj" />
     <Project Path="src/Mak.AgentRegistry.Web/Mak.AgentRegistry.Web.csproj" />
+    <Project Path="src/Mak.AgentStudio.Api/Mak.AgentStudio.Api.csproj" />
     <Project Path="src/Mak.AgentStudio.Application/Mak.AgentStudio.Application.csproj" />
     <Project Path="src/Mak.AgentStudio.Domain/Mak.AgentStudio.Domain.csproj" />
+    <Project Path="src/Mak.AgentStudio.Infrastructure/Mak.AgentStudio.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Mak.AgentRegistry.Tests/Mak.AgentRegistry.Tests.csproj" />

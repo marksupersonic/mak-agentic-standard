@@ -12,7 +12,7 @@ public sealed class Project
     public Guid Id { get; }
     public string Name { get; }
     public string Description { get; }
-    public DateTime CreatedAtUtc { get; } = DateTime.UtcNow;
+    public DateTime CreatedAtUtc { get; private init; } = DateTime.UtcNow;
 
     public static Project Create(string name, string description)
     {
@@ -20,4 +20,7 @@ public sealed class Project
         if (name.Trim().Length > 100) throw new ArgumentException("Project name cannot exceed 100 characters.", nameof(name));
         return new Project(Guid.NewGuid(), name.Trim(), description?.Trim() ?? string.Empty);
     }
+
+    public static Project Rehydrate(Guid id, string name, string description, DateTime createdAtUtc) =>
+        new(id, name, description) { CreatedAtUtc = createdAtUtc };
 }
