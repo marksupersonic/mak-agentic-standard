@@ -1,6 +1,6 @@
 # Implementation report: Agent Studio mínimo
 
-**Estado:** núcleo de dominio y aplicación implementado — pendiente de runtime y revisión
+**Estado:** completada — runtime, API, UI y validación aprobados
 
 ## Entregables actuales
 
@@ -19,7 +19,8 @@
 
 - `dotnet build Mak.AgentRegistry.slnx --no-restore`: 0 warnings, 0 errors.
 - `dotnet test Mak.AgentRegistry.slnx`: 36 tests passed, 0 failed, 0 skipped.
+- `/studio` cargado correctamente en navegador y verificado con HTTP 200.
 
 ## Pendiente
 
-- Revisión final de seguridad y cierre humano.
+- Cierre humano registrado en la PR #15.
