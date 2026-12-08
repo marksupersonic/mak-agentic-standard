@@ -9,6 +9,7 @@
     <Project Path="src/Mak.AgentStudio.Application/Mak.AgentStudio.Application.csproj" />
     <Project Path="src/Mak.AgentStudio.Domain/Mak.AgentStudio.Domain.csproj" />
     <Project Path="src/Mak.AgentStudio.Infrastructure/Mak.AgentStudio.Infrastructure.csproj" />
+    <Project Path="src/Mak.AgentStudio.Web/Mak.AgentStudio.Web.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Mak.AgentRegistry.Tests/Mak.AgentRegistry.Tests.csproj" />
