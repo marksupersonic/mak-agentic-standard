@@ -1,0 +1,24 @@
+# Implementation report: Agent Studio mínimo
+
+**Estado:** núcleo de dominio y aplicación implementado — pendiente de runtime y revisión
+
+## Entregables actuales
+
+- Máquina de estados `Draft`, `PendingApproval`, `Running`, `Blocked`, `Succeeded`, `Failed`.
+- Aprobación humana obligatoria y prohibición de autoaprobación del agente.
+- Ejecución secuencial de etapas.
+- Evidencias y logs resumidos por etapa.
+- Límite de tres iteraciones correctivas.
+- Casos de uso para proyectos, ejecuciones y aprobación.
+
+## Validación
+
+- `dotnet build Mak.AgentRegistry.slnx --no-restore`: 0 warnings, 0 errors.
+- `dotnet test Mak.AgentRegistry.slnx`: 26 tests passed, 0 failed, 0 skipped.
+
+## Pendiente
+
+- Persistencia de Studio y evidencias.
+- Orquestador determinista.
+- API, UI y aprobación visual.
+- Revisión final de seguridad y cierre humano.
