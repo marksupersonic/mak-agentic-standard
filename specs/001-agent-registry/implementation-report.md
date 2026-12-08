@@ -1,6 +1,6 @@
 # Implementation report: Agent Registry
 
-**Estado:** validación técnica completada — pendiente de aceptación UI y cierre humano
+**Estado:** completada — aceptación técnica y UI registrada
 **Commit:** rama `phase-2-agent-registry-implementation`
 
 ## Entregables
@@ -29,6 +29,6 @@ El análisis de paquetes vulnerables no reporta paquetes vulnerables en los seis
 
 ## Pendiente
 
-- Validar manualmente la pantalla Blazor `/agents` en un navegador.
-- Obtener aprobación humana final de cierre de Fase 2.
+- Aceptación visual de `/agents` confirmada en navegador.
+- Aprobación humana registrada mediante PR #11.
 - Obtener revisión humana antes de integrar.

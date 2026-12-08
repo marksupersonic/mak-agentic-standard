@@ -1,6 +1,6 @@
 # Validación de Fase 2 — Agent Registry
 
-**Estado:** pendiente de aceptación UI y cierre humano  
+**Estado:** pass
 **Fecha:** 2026-12-08
 
 ## Quality gates
@@ -14,7 +14,7 @@
 | Architecture | pass | Domain no referencia infraestructura; dependencias dirigidas al núcleo |
 | Security | pass | Sin secretos; package audit sin vulnerabilidades |
 | UI build | pass | `Mak.AgentRegistry.Web` incluido en build de solución |
-| UI acceptance | blocked | Requiere verificación manual en navegador |
+| UI acceptance | pass | `/agents` cargado correctamente en navegador |
 
 ## Criterios verificados
 
@@ -28,4 +28,4 @@
 
 ## Cierre
 
-La implementación técnica está validada. La fase no debe marcarse completada hasta verificar `/agents` en navegador y registrar la aceptación humana final.
+La implementación técnica y la pantalla `/agents` fueron validadas. Fase 2 puede marcarse completada.
