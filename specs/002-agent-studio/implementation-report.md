@@ -10,15 +10,15 @@
 - Evidencias y logs resumidos por etapa.
 - Límite de tres iteraciones correctivas.
 - Casos de uso para proyectos, ejecuciones y aprobación.
+- Persistencia SQLite con migración inicial y repositorio rehidratable.
 
 ## Validación
 
 - `dotnet build Mak.AgentRegistry.slnx --no-restore`: 0 warnings, 0 errors.
-- `dotnet test Mak.AgentRegistry.slnx`: 26 tests passed, 0 failed, 0 skipped.
+- `dotnet test Mak.AgentRegistry.slnx`: 27 tests passed, 0 failed, 0 skipped.
 
 ## Pendiente
 
-- Persistencia de Studio y evidencias.
 - Orquestador determinista.
 - API, UI y aprobación visual.
 - Revisión final de seguridad y cierre humano.
