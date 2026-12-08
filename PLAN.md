@@ -1,7 +1,7 @@
 # PLAN.md — MAK Agentic Standard y MAK Agent Studio
 
-**Versión:** 0.1.0-draft  
-**Estado:** plan maestro pendiente de ejecución  
+**Versión:** 0.2.0
+**Estado:** MVP completado; escalamiento posterior pendiente
 **Idioma operativo:** español; nombres de código y artefactos técnicos en inglés cuando convenga  
 **Primer objetivo:** construir `mak-agentic-standard v0.1.0` antes de iniciar `MAK Agent Studio`
 

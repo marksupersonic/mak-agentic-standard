@@ -4,7 +4,7 @@ Estándar reutilizable para desarrollo de software asistido por agentes, basado 
 
 ## Estado
 
-Versión: `0.1.0`. El repositorio se encuentra en **Fase 1 — Estándar reutilizable**. Consulta [`PLAN.md`](PLAN.md) para el alcance completo y el roadmap.
+Versión: `0.2.0`. El MVP del estándar, Agent Registry y Agent Studio mínimo están completados. Consulta [`PLAN.md`](PLAN.md) para el alcance completo y el roadmap.
 
 ## Principios
 
@@ -19,6 +19,7 @@ Versión: `0.1.0`. El repositorio se encuentra en **Fase 1 — Estándar reutili
 
 1. Preparación y decisiones
 2. Estándar reutilizable v0.1.0
+3. Agent Registry y Agent Studio mínimo v0.2.0
 3. Proyecto piloto Agent Registry
 4. Agent Studio mínimo
 
