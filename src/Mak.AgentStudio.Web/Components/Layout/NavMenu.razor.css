@@ -1,6 +1,7 @@
 .top-row {
     min-height: 3.5rem;
     background-color: rgba(0, 0, 0, 0.4);
+    padding: 0;
 }
 
 .navbar-brand {
@@ -21,6 +22,14 @@
 .icon-only-panel-menu {
     height: calc(100vh - 3.5rem);
     overflow-y: auto;
+    background: transparent;
+    border: 0;
+    padding: .75rem .5rem;
+}
+
+.icon-only-panel-menu ::deep .rz-panel-menu {
+    background: transparent;
+    border: 0;
 }
 
 .icon-only-panel-menu ::deep .rz-navigation-item-text {
@@ -30,9 +39,26 @@
 .icon-only-panel-menu ::deep .rz-navigation-item-link {
     justify-content: center;
     padding-inline: 0;
-    min-height: 3rem;
+    min-height: 3.25rem;
+    width: 3.25rem;
+    margin: .35rem auto;
+    border-radius: .75rem;
+    color: rgba(255, 255, 255, .82);
 }
 
 .icon-only-panel-menu ::deep .rz-navigation-item-icon {
     margin-inline: auto;
+    margin-right: 0;
+    font-size: 1.5rem;
+    color: inherit;
+}
+
+.icon-only-panel-menu ::deep .rz-navigation-item-link:hover {
+    background: rgba(255, 255, 255, .14);
+    color: white;
+}
+
+.icon-only-panel-menu ::deep .rz-navigation-item-link.rz-state-active {
+    background: rgba(255, 255, 255, .24);
+    color: white;
 }
