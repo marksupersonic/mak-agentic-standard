@@ -34,4 +34,4 @@ MAK_API_ACTOR="$MAK_API_ACTOR" \
 dotnet run --project src/Mak.AgentStudio.Web --urls http://localhost:5100
 ```
 
-La API valida `X-MAK-API-KEY` y exige actor humano para aprobar objetivos, ejecuciones, quality gates y reintentos. Esta autenticación por API key es una protección de desarrollo local; antes de producción debe sustituirse por un proveedor de identidad y rotación de secretos.
+La API valida `X-MAK-API-KEY` y exige actor humano para aprobar objetivos, ejecuciones, quality gates y reintentos. La UI usa Blazor Interactive Server y Radzen; los eventos de formularios requieren `AddInteractiveServerComponents`. Esta autenticación por API key es una protección de desarrollo local; antes de producción debe sustituirse por un proveedor de identidad y rotación de secretos.

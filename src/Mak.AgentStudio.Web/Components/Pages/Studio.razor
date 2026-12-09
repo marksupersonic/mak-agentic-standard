@@ -4,41 +4,64 @@
 
 <PageTitle>Agent Studio</PageTitle>
 
-<h1>Agent Studio</h1>
+<RadzenStack Gap="1rem">
+    <RadzenHeading Size="H1">Agent Studio</RadzenHeading>
 
-<EditForm Model="_newProject" OnValidSubmit="CreateProject">
-    <div class="mb-2"><label>Name <InputText @bind-Value="_newProject.Name" /></label></div>
-    <div class="mb-2"><label>Description <InputText @bind-Value="_newProject.Description" /></label></div>
-    <button class="btn btn-primary" type="submit">Create project</button>
-</EditForm>
+    <RadzenCard>
+        <RadzenHeading Size="H3">Create project</RadzenHeading>
+        <EditForm Model="_newProject" OnValidSubmit="CreateProject">
+            <RadzenStack Orientation="Orientation.Horizontal" Gap="1rem" AlignItems="AlignItems.End">
+                <RadzenFormField Text="Name"><RadzenTextBox @bind-Value="_newProject.Name" /></RadzenFormField>
+                <RadzenFormField Text="Description"><RadzenTextBox @bind-Value="_newProject.Description" /></RadzenFormField>
+                <RadzenButton ButtonType="ButtonType.Submit" Text="Create" Icon="add_circle" ButtonStyle="ButtonStyle.Primary" />
+            </RadzenStack>
+        </EditForm>
+    </RadzenCard>
 
-<h2>New execution</h2>
-<EditForm Model="_newExecution" OnValidSubmit="CreateExecution">
-    <div class="mb-2"><label>Project <InputSelect @bind-Value="_newExecution.ProjectId"><option value="@Guid.Empty">Select a project</option>@foreach (var project in _projects) { <option value="@project.Id">@project.Name</option> }</InputSelect></label></div>
-    <div class="mb-2"><label>Agent id <InputText @bind-Value="_newExecution.AgentIdText" /></label></div>
-    <div class="mb-2"><label>Workflow <InputText @bind-Value="_newExecution.Workflow" /></label></div>
-    <div class="mb-2"><label>Stages (comma separated) <InputText @bind-Value="_newExecution.StagesText" /></label></div>
-    <button class="btn btn-secondary me-2" type="button" @onclick="ApproveTarget">Approve target</button>
-    <button class="btn btn-primary" type="submit">Create execution</button>
-</EditForm>
+    <RadzenCard>
+        <RadzenHeading Size="H3">Create execution</RadzenHeading>
+        <EditForm Model="_newExecution" OnValidSubmit="CreateExecution">
+            <RadzenStack Gap=".75rem">
+                <RadzenDropDown @bind-Value="_newExecution.ProjectId" Data="_projects" TextProperty="Name" ValueProperty="Id" Placeholder="Project" />
+                <RadzenTextBox @bind-Value="_newExecution.AgentIdText" Placeholder="Approved agent id (GUID)" />
+                <RadzenTextBox @bind-Value="_newExecution.Workflow" Placeholder="Workflow" />
+                <RadzenTextBox @bind-Value="_newExecution.StagesText" Placeholder="Stages, comma separated" />
+                <RadzenStack Orientation="Orientation.Horizontal" Gap=".5rem">
+                    <RadzenButton ButtonType="ButtonType.Button" Click="ApproveTarget" Text="Approve target" Icon="verified" ButtonStyle="ButtonStyle.Secondary" />
+                    <RadzenButton ButtonType="ButtonType.Submit" Text="Create execution" Icon="play_arrow" ButtonStyle="ButtonStyle.Primary" />
+                </RadzenStack>
+            </RadzenStack>
+        </EditForm>
+    </RadzenCard>
 
-@if (!string.IsNullOrWhiteSpace(_error)) { <p class="text-danger">@_error</p> }
+    @if (!string.IsNullOrWhiteSpace(_error)) { <RadzenAlert AlertStyle="AlertStyle.Danger">@_error</RadzenAlert> }
 
-<h2>Projects</h2>
-@if (_projects.Count == 0) { <p>No projects registered.</p> }
-else
-{
-    <table class="table"><thead><tr><th>Name</th><th>Description</th><th>Created</th></tr></thead>
-    <tbody>@foreach (var project in _projects) { <tr><td>@project.Name</td><td>@project.Description</td><td>@project.CreatedAtUtc</td></tr> }</tbody></table>
-}
+    <RadzenCard>
+        <RadzenHeading Size="H3">Projects</RadzenHeading>
+        <RadzenDataGrid Data="_projects" TItem="ProjectDto" AllowPaging="true">
+            <Columns><RadzenDataGridColumn TItem="ProjectDto" Property="Name" Title="Name" /><RadzenDataGridColumn TItem="ProjectDto" Property="Description" Title="Description" /><RadzenDataGridColumn TItem="ProjectDto" Property="CreatedAtUtc" Title="Created" /></Columns>
+        </RadzenDataGrid>
+    </RadzenCard>
 
-<h2>Executions</h2>
-@if (_executions.Count == 0) { <p>No executions registered.</p> }
-else
-{
-    <table class="table"><thead><tr><th>Workflow</th><th>Agent</th><th>Status</th><th>Iteration</th></tr></thead>
-    <tbody>@foreach (var execution in _executions) { <tr><td>@execution.Workflow</td><td>@execution.AgentId</td><td>@execution.Status</td><td>@execution.Iteration</td><td><button class="btn btn-sm btn-outline-primary me-1" @onclick="() => Approve(execution.Id)">Approve</button><button class="btn btn-sm btn-outline-success me-1" @onclick="() => Run(execution.Id)">Run</button><button class="btn btn-sm btn-outline-warning me-1" @onclick="() => FailGate(execution.Id)">Fail gate</button><button class="btn btn-sm btn-outline-secondary" @onclick="() => Retry(execution.Id)">Retry</button></td></tr> }</tbody></table>
-}
+    <RadzenCard>
+        <RadzenHeading Size="H3">Executions</RadzenHeading>
+        <RadzenDataGrid Data="_executions" TItem="ExecutionDto" AllowPaging="true">
+            <Columns>
+                <RadzenDataGridColumn TItem="ExecutionDto" Property="Workflow" Title="Workflow" />
+                <RadzenDataGridColumn TItem="ExecutionDto" Property="Status" Title="Status" />
+                <RadzenDataGridColumn TItem="ExecutionDto" Property="Iteration" Title="Iteration" />
+                <RadzenDataGridColumn TItem="ExecutionDto" Title="Actions">
+                    <Template Context="execution">
+                        <RadzenButton Size="ButtonSize.Small" Click="@(() => Approve(execution.Id))" Text="Approve" ButtonStyle="ButtonStyle.Primary" />
+                        <RadzenButton Size="ButtonSize.Small" Click="@(() => Run(execution.Id))" Text="Run" ButtonStyle="ButtonStyle.Success" />
+                        <RadzenButton Size="ButtonSize.Small" Click="@(() => FailGate(execution.Id))" Text="Fail gate" ButtonStyle="ButtonStyle.Warning" />
+                        <RadzenButton Size="ButtonSize.Small" Click="@(() => Retry(execution.Id))" Text="Retry" ButtonStyle="ButtonStyle.Secondary" />
+                    </Template>
+                </RadzenDataGridColumn>
+            </Columns>
+        </RadzenDataGrid>
+    </RadzenCard>
+</RadzenStack>
 
 @code {
     private readonly NewProject _newProject = new();
@@ -62,9 +85,8 @@ else
 
     private async Task CreateProject()
     {
-        var response = await HttpClientFactory.CreateClient("AgentStudioApi").PostAsJsonAsync("api/studio/projects", _newProject);
-        if (!response.IsSuccessStatusCode) { _error = await response.Content.ReadAsStringAsync(); return; }
-        _newProject.Name = string.Empty; _newProject.Description = string.Empty; await Load();
+        await Send("api/studio/projects", _newProject);
+        _newProject.Name = string.Empty; _newProject.Description = string.Empty;
     }
 
     private async Task ApproveTarget()

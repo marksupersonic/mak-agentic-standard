@@ -4,6 +4,10 @@
     <ProjectReference Include="..\Mak.AgentStudio.Application\Mak.AgentStudio.Application.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Radzen.Blazor" Version="13.5.1" />
+  </ItemGroup>
+
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>

@@ -1,9 +1,11 @@
 using Mak.AgentStudio.Web.Components;
+using Radzen;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-builder.Services.AddRazorComponents();
+builder.Services.AddRazorComponents().AddInteractiveServerComponents();
+builder.Services.AddRadzenComponents();
 builder.Services.AddHttpClient("AgentStudioApi", client =>
 {
     client.BaseAddress = new Uri(builder.Configuration["AgentStudio:ApiBaseUrl"] ?? "https://localhost:7101");
@@ -26,6 +28,6 @@ app.UseHttpsRedirection();
 app.UseAntiforgery();
 
 app.MapStaticAssets();
-app.MapRazorComponents<App>();
+app.MapRazorComponents<App>().AddInteractiveServerRenderMode();
 
 app.Run();
