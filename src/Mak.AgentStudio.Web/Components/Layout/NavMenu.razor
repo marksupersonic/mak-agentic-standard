@@ -1,28 +1,13 @@
-﻿<div class="top-row ps-3 navbar navbar-dark">
+<div class="top-row ps-3 navbar navbar-dark">
     <div class="container-fluid">
-        <a class="navbar-brand" href="" title="MAK Agent Studio" aria-label="MAK Agent Studio"><span class="bi bi-diagram-3" aria-hidden="true"></span></a>
-    </div>
-</div>
-
-<input type="checkbox" title="Navigation menu" class="navbar-toggler" />
-
-<div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').click()">
-    <nav class="nav flex-column">
-        <div class="nav-item px-3">
-                <NavLink class="nav-link" href="" Match="NavLinkMatch.All" title="Home" aria-label="Home">
-                 <span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span>
-            </NavLink>
-        </div>
-
-    <div class="nav-item px-3">
-        <NavLink class="nav-link" href="weather" title="Weather" aria-label="Weather">
-            <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span>
-        </NavLink>
-    </div>
-    <div class="nav-item px-3">
-        <NavLink class="nav-link" href="studio" title="Agent Studio" aria-label="Agent Studio">
+        <a class="navbar-brand" href="" title="MAK Agent Studio" aria-label="MAK Agent Studio">
             <span class="bi bi-diagram-3" aria-hidden="true"></span>
-        </NavLink>
+        </a>
     </div>
-    </nav>
 </div>
+
+<RadzenPanelMenu class="icon-only-panel-menu" Style="width: 100%;">
+    <RadzenPanelMenuItem Text="Home" Path="/" Icon="home" />
+    <RadzenPanelMenuItem Text="Weather" Path="/weather" Icon="list" />
+    <RadzenPanelMenuItem Text="Agent Studio" Path="/studio" Icon="account_tree" />
+</RadzenPanelMenu>
