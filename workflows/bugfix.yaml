@@ -1,0 +1,16 @@
+{
+  "id": "bugfix",
+  "version": "0.1.0",
+  "description": "Reproduce, specify, fix and verify a defect without expanding scope.",
+  "states": ["reported", "triaged", "specified", "approved", "implementing", "qa", "review", "human-approval", "complete", "blocked"],
+  "steps": [
+    {"id": "triage", "role": "architect", "requires": ["observed_behavior", "expected_behavior", "impact"]},
+    {"id": "reproduce", "role": "qa", "requires": ["reproduction_steps", "baseline_evidence"]},
+    {"id": "approve_fix", "role": "human", "requires": ["scope", "acceptance_criteria"]},
+    {"id": "implement", "role": "developer", "requires": ["approved_fix", "regression_test"], "isolation": "git-worktree"},
+    {"id": "verify", "role": "qa", "requires": ["regression_result", "related_test_results"]},
+    {"id": "review", "role": "reviewer", "requires": ["diff", "validation_evidence"]}
+  ],
+  "limits": {"max_correction_iterations": 3, "auto_merge": false},
+  "on_gate_failure": "blocked_and_escalate"
+}

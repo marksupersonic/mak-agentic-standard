@@ -1,0 +1,8 @@
+# Project settings are loaded by Codex only after the user trusts this repository.
+# These are defaults; organization/system policy may impose stricter controls.
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+allow_login_shell = false
+
+[sandbox_workspace_write]
+network_access = false

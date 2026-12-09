@@ -1,0 +1,16 @@
+{
+  "id": "refactoring",
+  "version": "0.1.0",
+  "description": "Improve internal structure while preserving specified observable behavior.",
+  "states": ["proposed", "baseline", "planned", "approved", "implementing", "qa", "review", "human-approval", "complete", "blocked"],
+  "steps": [
+    {"id": "baseline", "role": "qa", "requires": ["existing_behavior", "baseline_tests"]},
+    {"id": "plan", "role": "architect", "requires": ["scope", "non_goals", "behavior_invariants", "risks"]},
+    {"id": "approve", "role": "human", "requires": ["approved_plan"]},
+    {"id": "implement", "role": "developer", "requires": ["approved_tasks"], "isolation": "git-worktree"},
+    {"id": "verify", "role": "qa", "requires": ["baseline_tests_pass", "new_tests_pass"]},
+    {"id": "review", "role": "reviewer", "requires": ["diff", "architecture_evidence"]}
+  ],
+  "limits": {"max_correction_iterations": 3, "auto_merge": false},
+  "on_gate_failure": "blocked_and_escalate"
+}

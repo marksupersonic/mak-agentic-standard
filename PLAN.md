@@ -7,7 +7,7 @@
 
 ## 1. Propósito
 
-Este documento define el plan de implementación de una arquitectura de desarrollo de software asistido por agentes para proyectos .NET. El resultado debe ser reproducible, auditable y utilizable con Codex, GitHub Copilot u otros proveedores compatibles.
+Este documento define el plan de implementación de una arquitectura de desarrollo de software asistido por agentes para proyectos .NET. El resultado debe ser reproducible, auditable y utilizable con Codex, OpenCode, GitHub Copilot u otros proveedores compatibles.
 
 El plan separa dos productos:
 
@@ -49,7 +49,7 @@ La arquitectura conceptual es **MAK Agentic Development Architecture (MADA)** y 
 | Constitution Core | Principios, políticas, restricciones y estándares |
 | Agent Domain | Agentes, especificaciones, tareas, estados, contratos y evidencias |
 | Agent Application | Casos de uso, workflows, handoffs, reintentos y quality gates |
-| Tool Adapters | Adaptadores para modelos, Codex, Spec Kit, Git, MCP y CI |
+| Tool Adapters | Adaptadores para modelos, Codex, OpenCode, Spec Kit, Git, MCP y CI |
 | Infrastructure | Persistencia, sandbox, mensajería, observabilidad y secretos |
 
 El núcleo debe ser independiente de OpenAI, Anthropic, GitHub, Microsoft Agent Framework y cualquier proveedor concreto. Los proveedores se integran mediante puertos y adaptadores.
@@ -84,7 +84,7 @@ La Fase 2 sólo comienza tras la aprobación humana de la Fase 1. La Fase 3 sól
 - crear `makbot-agentic-standard`;
 - registrar las decisiones iniciales en `docs/adr/`;
 - definir convenciones de nombres, versionado y revisión;
-- documentar prerrequisitos de .NET, Git, Spec Kit y Codex;
+- documentar prerrequisitos de .NET, Git, Spec Kit, Codex y OpenCode;
 - establecer que `main` requiere revisión humana;
 - nombrar a una persona responsable de aprobar alcance, ADRs y cierre de fase;
 - aprobar el alcance del MVP y los criterios de aceptación de las Fases 1 y 2;
@@ -104,7 +104,8 @@ La Fase 2 sólo comienza tras la aprobación humana de la Fase 1. La Fase 3 sól
 - crear estándares de arquitectura, código, seguridad, base de datos y pruebas;
 - crear workflows `feature`, `bugfix` y `refactor`;
 - crear plantillas para especificación, plan, tareas, ADR y reporte de validación;
-- documentar el uso de Spec Kit con Codex;
+- documentar y validar estructuralmente las integraciones de Codex y OpenCode, además del flujo con Spec Kit;
+- mantener `AGENTS.md` y `.agents/skills/` como capa compartida, con adaptadores nativos por cliente;
 - añadir ejemplos mínimos, sin credenciales ni dependencias propietarias;
 - añadir validadores automáticos para enlaces internos, estructura requerida y sintaxis de YAML;
 - crear una matriz que relacione cada principio, contrato y gate con su evidencia de validación;
@@ -172,19 +173,28 @@ makbot-agentic-standard/
 ├── .gitignore
 ├── .specify/
 │   ├── memory/constitution.md
-│   └── templates/
+│   └── templates/{spec.md,plan.md,tasks.md}
 ├── agents/
 │   ├── orchestrator.md
 │   ├── architect.md
 │   ├── developer.md
 │   ├── qa.md
 │   └── reviewer.md
-├── skills/
-│   ├── clean-architecture/
-│   ├── dotnet/
-│   ├── blazor/
-│   ├── entity-framework/
-│   └── testing/
+├── .agents/skills/
+│   ├── clean-architecture/SKILL.md
+│   ├── dotnet/SKILL.md
+│   ├── blazor/SKILL.md
+│   ├── entity-framework/SKILL.md
+│   ├── testing/SKILL.md
+│   ├── mak-feature/SKILL.md
+│   ├── mak-bugfix/SKILL.md
+│   └── mak-refactor/SKILL.md
+├── .codex/
+│   └── config.toml
+├── .opencode/
+│   ├── agents/
+│   └── commands/
+├── opencode.jsonc
 ├── standards/
 │   ├── architecture.md
 │   ├── coding.md
@@ -201,10 +211,19 @@ makbot-agentic-standard/
 │   ├── tasks.md
 │   ├── adr.md
 │   └── validation-report.md
-└── docs/
-    ├── architecture.md
-    ├── getting-started.md
-    └── adr/
+├── docs/
+│   ├── architecture.md
+│   ├── getting-started.md
+│   ├── validation-map.md
+│   ├── tool-versions.md
+│   ├── risks.md
+│   ├── adr/
+│   │   └── proposed/
+│   ├── validation/
+│   └── integrations/
+├── specs/
+│   └── NNN-feature/{spec.md,plan.md,tasks.md}
+└── scripts/validate_docs.py
 ```
 
 Estructura recomendada para los proyectos consumidores:
@@ -213,9 +232,11 @@ Estructura recomendada para los proyectos consumidores:
 Project/
 ├── AGENTS.md
 ├── .specify/
-├── .agents/
-├── .skills/
-├── .workflows/
+├── .agents/skills/       # shared Codex/OpenCode skills
+├── .codex/               # optional project-scoped Codex config
+├── .opencode/            # OpenCode-native agents and commands
+├── opencode.jsonc        # OpenCode project config
+├── workflows/            # portable declarations; not auto-executed
 ├── specs/001-feature/{spec.md,plan.md,tasks.md,contracts/}
 ├── docs/{architecture/,adr/}
 ├── src/
@@ -223,7 +244,7 @@ Project/
 └── .github/workflows/
 ```
 
-`.agents`, `.skills` y `.workflows` son convenciones de MAK; no deben presentarse como mecanismos universales de descubrimiento. El runtime debe cargar explícitamente los archivos autorizados.
+`AGENTS.md` y `.agents/skills/` son descubrimientos nativos/compatibles de Codex y OpenCode. `.codex/`, `.opencode/` y `opencode.jsonc` son específicos de cada cliente. `agents/` y `workflows/` contienen contratos normativos: ninguno de los dos clientes ejecuta automáticamente el YAML. El runtime debe cargar explícitamente sólo los artefactos autorizados.
 
 ## 6. Los cinco agentes del MVP
 
@@ -268,9 +289,17 @@ agent:
 
 Declarar permisos no es suficiente: el orquestador, el gateway de herramientas y el sandbox deben hacerlos cumplir.
 
-## 7. Spec Kit y flujo operativo
+## 7. Codex, OpenCode y flujo operativo
 
-Spec Kit será la base del desarrollo dirigido por especificaciones. Codex leerá la constitución y los artefactos de la feature antes de actuar.
+Spec Kit será la base del desarrollo dirigido por especificaciones. Codex y OpenCode consumen el mismo `AGENTS.md` y las skills ubicadas en `.agents/skills/`; sus configuraciones de agentes, permisos y comandos son distintas y se mantienen en adaptadores separados. Ningún cliente convierte por sí solo los archivos `workflows/*.yaml` en una ejecución segura o determinista.
+
+Guías y artefactos de integración:
+
+- [`docs/integrations/codex.md`](docs/integrations/codex.md): AGENTS.md, skills, configuración de sandbox/aprobaciones y límites de subagentes.
+- [`docs/integrations/opencode.md`](docs/integrations/opencode.md): `opencode.jsonc`, agentes, comandos y permisos V2.
+- `AGENTS.md`: instrucciones compartidas; no es enforcement.
+- `.agents/skills/`: skills compatibles para descubrimiento de ambos clientes.
+- `.codex/config.toml` y `.opencode/`: adaptadores nativos, revisados por separado.
 
 Prerrequisitos a comprobar en la máquina de desarrollo:
 
@@ -282,6 +311,8 @@ specify check
 ```
 
 Si Spec Kit no está instalado, documentar la versión y seguir la documentación oficial vigente antes de instalarlo. El plan no fija una versión que pueda quedar obsoleta; la versión usada debe registrarse en `docs/tool-versions.md`.
+
+Las versiones exactas y validaciones de cada cliente se registran en `docs/tool-versions.md`. No se incluye un modelo, proveedor ni credencial en los archivos compartidos. Si un cliente no está instalado, sus artefactos se consideran documentados pero no probados en runtime.
 
 Flujo por feature:
 
@@ -349,6 +380,8 @@ Cada ejecución debe producir un manifiesto con identificador, commit base, spec
 - `AGENTS.md` y `README.md`;
 - constitución v0.1.0;
 - cinco definiciones de agente;
+- integración compartida Codex/OpenCode (`AGENTS.md` y `.agents/skills/`);
+- adaptadores nativos Codex/OpenCode documentados y validados estructuralmente;
 - estándares y workflows;
 - plantillas Spec Kit;
 - ADRs iniciales;
@@ -377,11 +410,13 @@ El MVP **no incluye**: quince agentes especializados, auto-merge, acceso a produ
 
 La ausencia de estos componentes es intencional. Sólo se incorporan después de demostrar una necesidad real y aprobar el ADR correspondiente.
 
-## 12. Instrucciones para Codex
+## 12. Instrucciones para Codex y OpenCode
 
 Lee completamente este archivo antes de actuar. Inspecciona el repositorio y el entorno; no asumas que existen herramientas, versiones o integraciones. No modifiques repositorios ajenos al alcance.
 
 Ejecuta las fases en orden. Comienza por Fase 0 y Fase 1: crea y valida `makbot-agentic-standard v0.1.0` antes de iniciar Agent Studio. La Fase 1 requiere aprobación humana antes de iniciar la Fase 2. Mantén el progreso, decisiones, riesgos y bloqueos en los artefactos correspondientes.
+
+Usa `AGENTS.md` como guía común, skills desde `.agents/skills/` y el adaptador correspondiente al cliente activo. No asumas que Codex y OpenCode aplican las mismas reglas de permisos, sandbox, descubrimiento de agentes o ejecución de workflows; valida cada cliente por separado.
 
 Antes de cada cambio relevante:
 
@@ -398,6 +433,10 @@ No avances si un gate está fallando. No inventes credenciales, requisitos, endp
 
 > Lee completamente `PLAN.md` y utilízalo como plan maestro de implementación. Inspecciona el repositorio y el entorno de desarrollo. Identifica prerrequisitos y ejecuta la Fase 0 y la Fase 1 respetando la arquitectura, las restricciones y los criterios de aceptación establecidos. Mantén actualizado el progreso en los artefactos del proyecto. No avances a la siguiente fase sin satisfacer los Quality Gates. Documenta las decisiones arquitectónicas mediante ADRs y solicita aprobación para cualquier desviación significativa del plan.
 
+### Mensaje de arranque para OpenCode
+
+> Lee `AGENTS.md`, `PLAN.md`, `.specify/memory/constitution.md` y la guía en `docs/integrations/opencode.md`. Usa el agente `orchestrator` y los comandos `/feature`, `/bugfix` o `/refactor` sólo con una spec aprobada. Sigue los gates y permisos configurados; detente ante aprobaciones faltantes. La configuración de OpenCode es una capa de permisos de herramientas, no un sandbox del sistema operativo.
+
 ## 13. Registro inicial de decisiones
 
 - **ADR-0001:** construir primero el estándar reutilizable antes de Agent Studio.
@@ -406,7 +445,7 @@ No avances si un gate está fallando. No inventes credenciales, requisitos, endp
 - **ADR-0004:** mantener el núcleo independiente del proveedor de IA.
 - **ADR-0005:** posponer Redis, RabbitMQ, vector store, microservicios y acceso productivo hasta que exista necesidad demostrada.
 
-Estas decisiones son propuestas iniciales, no autoridad para implementar. Deben convertirse en ADRs formales durante la Fase 0. Cada ADR incluye contexto, alternativas, decisión, consecuencias, responsable, estado (`proposed`, `accepted`, `rejected`, `superseded`) y fecha. Ninguna decisión propuesta se trata como aprobada.
+Estas decisiones se formalizaron en ADR-0001 a ADR-0005 y fueron aceptadas con aprobación humana el 2026-12-09. Cada ADR conserva contexto, alternativas, decisión, consecuencias, responsable, estado (`proposed`, `accepted`, `rejected`, `superseded`), fecha y evidencia de aprobación. En general, ninguna decisión en estado `proposed` se trata como aprobada.
 
 ## 14. Riesgos iniciales y mitigaciones
 
@@ -425,10 +464,12 @@ Cada riesgo debe tener responsable y estado antes de cerrar la fase correspondie
 
 | Fase | Estado | Evidencia requerida |
 |---|---|---|
-| 0 — Preparación | Pendiente | repositorio, ADRs y prerrequisitos |
-| 1 — Standard v0.1.0 | Pendiente | artefactos, contratos y validación |
+| 0 — Preparación | En curso; revisión independiente pendiente | repositorio, ADRs aceptados y prerrequisitos |
+| 1 — Standard v0.1.0 | En curso; validación runtime pendiente | artefactos, contratos, validación automatizada y pruebas por cliente |
 | 2 — Agent Registry | Pendiente | spec, código, pruebas y revisión |
 | 3 — Agent Studio mínimo | Pendiente | runtime supervisable y gates |
 | 4 — Escalamiento | Fuera del MVP | ADR y necesidad demostrada |
+
+**Progreso inicial (2026-12-09):** creados los artefactos base de las Fases 0 y 1, cinco contratos, estándares, workflows, plantillas y adaptadores para Codex/OpenCode. `python3 scripts/validate_docs.py`, `git diff --check`, `opencode debug config` y `opencode debug agents` pasan; evidencia y bloqueos: `docs/validation/phase-0-1-bootstrap.md` y `docs/validation/codex-opencode-adapters.md`. ADR-0001 a ADR-0005 fueron aceptados por aprobación explícita del usuario; se seleccionó MIT y se registró a Mark Supersonic como titular de copyright. Siguen pendientes la revisión independiente, la validación live de comandos/permisos OpenCode, la instalación/validación de Codex y la prueba de enforcement real. La Fase 2 no ha comenzado.
 
 **Regla de cierre:** no marcar una fase como completada sólo porque sus archivos fueron creados; debe existir evidencia de validación y aprobación.

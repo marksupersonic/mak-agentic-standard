@@ -1,0 +1,16 @@
+{
+  "id": "feature",
+  "version": "0.1.0",
+  "description": "Specification-first implementation of an approved feature.",
+  "states": ["draft", "specified", "planned", "approved", "implementing", "qa", "review", "human-approval", "complete", "blocked"],
+  "steps": [
+    {"id": "specify", "role": "architect", "requires": ["problem", "scope", "non_goals", "acceptance_criteria"], "approval": "human"},
+    {"id": "plan", "role": "architect", "requires": ["contracts", "risks", "validation_strategy"]},
+    {"id": "implement", "role": "developer", "requires": ["approved_spec", "approved_tasks"], "isolation": "git-worktree"},
+    {"id": "qa", "role": "qa", "requires": ["implementation_report", "test_evidence"]},
+    {"id": "review", "role": "reviewer", "requires": ["qa_report", "diff"]},
+    {"id": "integrate", "role": "human", "requires": ["all_gates_pass", "review_accepted"]}
+  ],
+  "limits": {"max_correction_iterations": 3, "auto_merge": false},
+  "on_gate_failure": "blocked_and_escalate"
+}
