@@ -1,9 +1,9 @@
-# PLAN.md — MAK Agentic Standard y MAK Agent Studio
+# PLAN.md — MAKBot Agentic Standard y MAK Agent Studio
 
 **Versión:** 0.1.0-draft  
 **Estado:** plan maestro pendiente de aprobación y ejecución  
 **Idioma operativo:** español; nombres de código y artefactos técnicos en inglés cuando convenga  
-**Primer objetivo:** construir `mak-agentic-standard v0.1.0` antes de iniciar `MAK Agent Studio`
+**Primer objetivo:** construir `makbot-agentic-standard v0.1.0` antes de iniciar `MAK Agent Studio`
 
 ## 1. Propósito
 
@@ -11,7 +11,7 @@ Este documento define el plan de implementación de una arquitectura de desarrol
 
 El plan separa dos productos:
 
-1. **MAK Agentic Standard:** repositorio de estándares, constitución, contratos de agentes, workflows, plantillas y skills reutilizables.
+1. **MAKBot Agentic Standard:** repositorio de estándares, constitución, contratos de agentes, workflows, plantillas y skills reutilizables.
 2. **MAK Agent Studio:** aplicación posterior para registrar, configurar, ejecutar y supervisar agentes y workflows.
 
 La primera versión no pretende construir una plataforma autónoma completa. Pretende demostrar un flujo controlado de especificación → planificación → implementación → pruebas → revisión, con aprobación humana en los puntos críticos.
@@ -81,7 +81,7 @@ La Fase 2 sólo comienza tras la aprobación humana de la Fase 1. La Fase 3 sól
 
 **Tareas:**
 
-- crear `mak-agentic-standard`;
+- crear `makbot-agentic-standard`;
 - registrar las decisiones iniciales en `docs/adr/`;
 - definir convenciones de nombres, versionado y revisión;
 - documentar prerrequisitos de .NET, Git, Spec Kit y Codex;
@@ -94,7 +94,7 @@ La Fase 2 sólo comienza tras la aprobación humana de la Fase 1. La Fase 3 sól
 
 **Quality Gate:** una persona ajena al diseño puede, siguiendo `README.md`, identificar el propósito, preparar el entorno, proponer un cambio y localizar el proceso de aprobación sin depender de contexto oral. Registrar la revisión y sus observaciones.
 
-### Fase 1 — MAK Agentic Standard v0.1.0
+### Fase 1 — MAKBot Agentic Standard v0.1.0
 
 **Objetivo:** producir el estándar reutilizable que gobernará cualquier proyecto piloto.
 
@@ -110,7 +110,7 @@ La Fase 2 sólo comienza tras la aprobación humana de la Fase 1. La Fase 3 sól
 - crear una matriz que relacione cada principio, contrato y gate con su evidencia de validación;
 - probar al menos un flujo de ejemplo de principio a fin en un repositorio limpio.
 
-**Entregables:** `mak-agentic-standard v0.1.0`, changelog, documentación y suite de validación documental.
+**Entregables:** `makbot-agentic-standard v0.1.0`, changelog, documentación y suite de validación documental.
 
 **Quality Gate:**
 
@@ -164,7 +164,7 @@ No se medirá el éxito por cantidad de agentes, velocidad sin línea base, porc
 ## 5. Estructura del repositorio estándar
 
 ```text
-mak-agentic-standard/
+makbot-agentic-standard/
 ├── AGENTS.md
 ├── README.md
 ├── CHANGELOG.md
@@ -345,7 +345,7 @@ Cada ejecución debe producir un manifiesto con identificador, commit base, spec
 
 ### Entregables de Fase 1
 
-- repositorio `mak-agentic-standard`;
+- repositorio `makbot-agentic-standard`;
 - `AGENTS.md` y `README.md`;
 - constitución v0.1.0;
 - cinco definiciones de agente;
@@ -381,7 +381,7 @@ La ausencia de estos componentes es intencional. Sólo se incorporan después de
 
 Lee completamente este archivo antes de actuar. Inspecciona el repositorio y el entorno; no asumas que existen herramientas, versiones o integraciones. No modifiques repositorios ajenos al alcance.
 
-Ejecuta las fases en orden. Comienza por Fase 0 y Fase 1: crea y valida `mak-agentic-standard v0.1.0` antes de iniciar Agent Studio. La Fase 1 requiere aprobación humana antes de iniciar la Fase 2. Mantén el progreso, decisiones, riesgos y bloqueos en los artefactos correspondientes.
+Ejecuta las fases en orden. Comienza por Fase 0 y Fase 1: crea y valida `makbot-agentic-standard v0.1.0` antes de iniciar Agent Studio. La Fase 1 requiere aprobación humana antes de iniciar la Fase 2. Mantén el progreso, decisiones, riesgos y bloqueos en los artefactos correspondientes.
 
 Antes de cada cambio relevante:
 
