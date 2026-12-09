@@ -1,6 +1,6 @@
 ﻿<div class="top-row ps-3 navbar navbar-dark">
     <div class="container-fluid">
-        <a class="navbar-brand" href="">Mak.AgentStudio.Web</a>
+        <a class="navbar-brand" href="" title="MAK Agent Studio" aria-label="MAK Agent Studio"><span class="bi bi-diagram-3" aria-hidden="true"></span></a>
     </div>
 </div>
 
@@ -9,21 +9,20 @@
 <div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').click()">
     <nav class="nav flex-column">
         <div class="nav-item px-3">
-            <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
-                <span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span> Home
+                <NavLink class="nav-link" href="" Match="NavLinkMatch.All" title="Home" aria-label="Home">
+                 <span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span>
             </NavLink>
         </div>
 
     <div class="nav-item px-3">
-        <NavLink class="nav-link" href="weather">
-            <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Weather
+        <NavLink class="nav-link" href="weather" title="Weather" aria-label="Weather">
+            <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span>
         </NavLink>
     </div>
     <div class="nav-item px-3">
-        <NavLink class="nav-link" href="studio">
-            <span class="bi bi-diagram-3" aria-hidden="true"></span> Agent Studio
+        <NavLink class="nav-link" href="studio" title="Agent Studio" aria-label="Agent Studio">
+            <span class="bi bi-diagram-3" aria-hidden="true"></span>
         </NavLink>
     </div>
     </nav>
 </div>
-
