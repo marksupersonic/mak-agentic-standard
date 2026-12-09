@@ -15,3 +15,23 @@ Instala Git, .NET, `uv` y Spec Kit. Comprueba las versiones contra [`tool-versio
 7. Solicita revisión y merge humano.
 
 `.agents`, `.skills` y `.workflows` son convenciones explícitas de MAK; no son mecanismos universales de descubrimiento.
+
+## Agent Studio local
+
+Agent Studio requiere una clave local para sus APIs. Nunca la guardes en Git:
+
+```bash
+export MAK_API_KEY='local-development-key'
+export MAK_API_ACTOR='mark'
+export MAK_API_ACTOR_TYPE='human'
+```
+
+El cliente Blazor envía estos valores mediante configuración de entorno:
+
+```bash
+MAK_API_KEY="$MAK_API_KEY" \
+MAK_API_ACTOR="$MAK_API_ACTOR" \
+dotnet run --project src/Mak.AgentStudio.Web --urls http://localhost:5100
+```
+
+La API valida `X-MAK-API-KEY` y exige actor humano para aprobar objetivos, ejecuciones, quality gates y reintentos. Esta autenticación por API key es una protección de desarrollo local; antes de producción debe sustituirse por un proveedor de identidad y rotación de secretos.

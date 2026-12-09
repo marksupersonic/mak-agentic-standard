@@ -18,7 +18,8 @@
 ## Validación
 
 - `dotnet build Mak.AgentRegistry.slnx --no-restore`: 0 warnings, 0 errors.
-- `dotnet test Mak.AgentRegistry.slnx`: 36 tests passed, 0 failed, 0 skipped.
+- `dotnet test Mak.AgentRegistry.slnx`: 32 tests passed, 0 failed, 0 skipped.
+- API key obligatoria y política `HumanApprover` cubiertas por pruebas HTTP.
 - `/studio` cargado correctamente en navegador y verificado con HTTP 200.
 
 ## Pendiente

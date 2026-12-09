@@ -1,11 +1,14 @@
 using Mak.AgentStudio.Application;
 using Mak.AgentStudio.Infrastructure;
+using Mak.AgentStudio.Api;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
 builder.Services.AddControllers();
+builder.Services.AddAuthentication("MakApiKey").AddScheme<Microsoft.AspNetCore.Authentication.AuthenticationSchemeOptions, ApiKeyAuthenticationHandler>("MakApiKey", _ => { });
+builder.Services.AddAuthorization(options => options.AddPolicy("HumanApprover", policy => policy.RequireClaim("actor_type", "human")));
 builder.Services.AddScoped<StudioService>();
 builder.Services.AddScoped<IWorkflowExecutor, DeterministicWorkflowExecutor>();
 builder.Services.AddStudioInfrastructure(builder.Configuration);
@@ -21,6 +24,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseAuthentication();
 
 app.UseAuthorization();
 

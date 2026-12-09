@@ -20,6 +20,9 @@ public sealed class SqliteStudioRepository(StudioDbContext db) : IStudioReposito
         return record is null ? null : Project.Rehydrate(record.Id, record.Name, record.Description, record.CreatedAtUtc);
     }
 
+    public async Task<IReadOnlyList<Project>> ListProjectsAsync(CancellationToken cancellationToken = default) =>
+        (await db.Projects.AsNoTracking().OrderBy(x => x.Name).ToListAsync(cancellationToken)).Select(x => Project.Rehydrate(x.Id, x.Name, x.Description, x.CreatedAtUtc)).ToArray();
+
     public async Task AddExecutionAsync(AgentStudioExecution execution, CancellationToken cancellationToken = default)
     {
         _trackedExecutions[execution.Id] = execution;
@@ -35,6 +38,18 @@ public sealed class SqliteStudioRepository(StudioDbContext db) : IStudioReposito
         _trackedExecutions[id] = execution;
         return execution;
     }
+
+    public async Task<IReadOnlyList<AgentStudioExecution>> ListExecutionsAsync(Guid? projectId = null, CancellationToken cancellationToken = default)
+    {
+        var records = await db.Executions.AsNoTracking().Where(x => projectId == null || x.ProjectId == projectId).OrderByDescending(x => x.Id).ToListAsync(cancellationToken);
+        return records.Select(FromRecord).ToArray();
+    }
+
+    public Task<bool> IsExecutionTargetApprovedAsync(Guid agentId, string workflow, CancellationToken cancellationToken = default) =>
+        db.ApprovedTargets.AnyAsync(x => x.AgentId == agentId && x.Workflow == workflow.Trim(), cancellationToken);
+
+    public Task ApproveExecutionTargetAsync(Guid agentId, string workflow, string actor, CancellationToken cancellationToken = default) =>
+        db.ApprovedTargets.AddAsync(new ApprovedTargetRecord { AgentId = agentId, Workflow = workflow.Trim(), ApprovedBy = actor, ApprovedAtUtc = DateTime.UtcNow }, cancellationToken).AsTask();
 
     public async Task SaveChangesAsync(CancellationToken cancellationToken = default)
     {

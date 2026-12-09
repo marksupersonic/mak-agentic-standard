@@ -38,16 +38,16 @@ Crear un Agent Studio mínimo que permita:
 
 ## Criterios de aceptación
 
-- [ ] Crear y consultar un proyecto.
-- [ ] Crear una ejecución con workflow y agente válidos.
-- [ ] Rechazar ejecución sin aprobación o con permiso insuficiente.
-- [ ] Avanzar una ejecución secuencial por sus etapas.
-- [ ] Pausar en `PendingApproval` y continuar tras aprobación humana.
-- [ ] Bloquear tras quality gate fallido y limitar correcciones a tres.
-- [ ] Registrar evidencias y logs resumidos por etapa.
-- [ ] Mostrar proyectos y ejecuciones en UI Blazor.
-- [ ] Impedir que agentes modifiquen permisos, constitución o gates.
-- [ ] Probar transiciones, permisos, aprobaciones y reintentos.
+- [x] Crear y consultar un proyecto.
+- [x] Crear una ejecución con workflow y agente válidos tras aprobación explícita del objetivo.
+- [x] Rechazar ejecución sin aprobación o con permiso insuficiente.
+- [x] Avanzar una ejecución secuencial por sus etapas.
+- [x] Pausar en `PendingApproval` y continuar tras aprobación humana.
+- [x] Bloquear tras quality gate fallido y limitar correcciones a tres.
+- [x] Registrar evidencias y logs resumidos por etapa.
+- [x] Mostrar proyectos y ejecuciones en UI Blazor.
+- [x] Impedir cambios autónomos de permisos, constitución o gates: no existe superficie de mutación para agentes.
+- [x] Probar transiciones, permisos, aprobaciones y reintentos.
 
 ## Aprobación
 

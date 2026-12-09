@@ -6,14 +6,24 @@ public sealed class StudioDbContext(DbContextOptions<StudioDbContext> options) :
 {
     public DbSet<ProjectRecord> Projects => Set<ProjectRecord>();
     public DbSet<ExecutionRecord> Executions => Set<ExecutionRecord>();
+    public DbSet<ApprovedTargetRecord> ApprovedTargets => Set<ApprovedTargetRecord>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<ProjectRecord>().HasKey(x => x.Id);
         modelBuilder.Entity<ExecutionRecord>().HasKey(x => x.Id);
+        modelBuilder.Entity<ApprovedTargetRecord>().HasKey(x => new { x.AgentId, x.Workflow });
         modelBuilder.Entity<ProjectRecord>().Property(x => x.Name).HasMaxLength(100).IsRequired();
         modelBuilder.Entity<ExecutionRecord>().Property(x => x.Workflow).HasMaxLength(100).IsRequired();
     }
+}
+
+public sealed class ApprovedTargetRecord
+{
+    public Guid AgentId { get; set; }
+    public string Workflow { get; set; } = string.Empty;
+    public string ApprovedBy { get; set; } = string.Empty;
+    public DateTime ApprovedAtUtc { get; set; }
 }
 
 public sealed class ProjectRecord

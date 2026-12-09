@@ -24,4 +24,4 @@ Este repositorio contiene el estándar reutilizable de desarrollo asistido por a
 
 ## Alcance actual
 
-La Fase 0 está cerrada y el repositorio inicia Fase 1. No crear todavía Agent Studio ni un runtime de agentes. Registrar bloqueos y decisiones en los artefactos correspondientes.
+Las Fases 0–3 están cerradas y el MVP está publicado. La Fase 4 requiere necesidad demostrada, ADR, threat model, prueba de carga y criterio operativo antes de iniciar. Registrar bloqueos y decisiones en los artefactos correspondientes.

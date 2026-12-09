@@ -1,13 +1,97 @@
 @page "/studio"
+@using Mak.AgentStudio.Application
+@inject IHttpClientFactory HttpClientFactory
 
 <PageTitle>Agent Studio</PageTitle>
 
 <h1>Agent Studio</h1>
-<p>Supervised workflow execution.</p>
 
-<ul>
-    <li>Pending approval blocks execution.</li>
-    <li>Running workflows advance sequentially.</li>
-    <li>Failed quality gates are blocked and limited to three iterations.</li>
-    <li>Evidence and summarized logs are recorded per stage.</li>
-</ul>
+<EditForm Model="_newProject" OnValidSubmit="CreateProject">
+    <div class="mb-2"><label>Name <InputText @bind-Value="_newProject.Name" /></label></div>
+    <div class="mb-2"><label>Description <InputText @bind-Value="_newProject.Description" /></label></div>
+    <button class="btn btn-primary" type="submit">Create project</button>
+</EditForm>
+
+<h2>New execution</h2>
+<EditForm Model="_newExecution" OnValidSubmit="CreateExecution">
+    <div class="mb-2"><label>Project <InputSelect @bind-Value="_newExecution.ProjectId"><option value="@Guid.Empty">Select a project</option>@foreach (var project in _projects) { <option value="@project.Id">@project.Name</option> }</InputSelect></label></div>
+    <div class="mb-2"><label>Agent id <InputText @bind-Value="_newExecution.AgentIdText" /></label></div>
+    <div class="mb-2"><label>Workflow <InputText @bind-Value="_newExecution.Workflow" /></label></div>
+    <div class="mb-2"><label>Stages (comma separated) <InputText @bind-Value="_newExecution.StagesText" /></label></div>
+    <button class="btn btn-secondary me-2" type="button" @onclick="ApproveTarget">Approve target</button>
+    <button class="btn btn-primary" type="submit">Create execution</button>
+</EditForm>
+
+@if (!string.IsNullOrWhiteSpace(_error)) { <p class="text-danger">@_error</p> }
+
+<h2>Projects</h2>
+@if (_projects.Count == 0) { <p>No projects registered.</p> }
+else
+{
+    <table class="table"><thead><tr><th>Name</th><th>Description</th><th>Created</th></tr></thead>
+    <tbody>@foreach (var project in _projects) { <tr><td>@project.Name</td><td>@project.Description</td><td>@project.CreatedAtUtc</td></tr> }</tbody></table>
+}
+
+<h2>Executions</h2>
+@if (_executions.Count == 0) { <p>No executions registered.</p> }
+else
+{
+    <table class="table"><thead><tr><th>Workflow</th><th>Agent</th><th>Status</th><th>Iteration</th></tr></thead>
+    <tbody>@foreach (var execution in _executions) { <tr><td>@execution.Workflow</td><td>@execution.AgentId</td><td>@execution.Status</td><td>@execution.Iteration</td><td><button class="btn btn-sm btn-outline-primary me-1" @onclick="() => Approve(execution.Id)">Approve</button><button class="btn btn-sm btn-outline-success me-1" @onclick="() => Run(execution.Id)">Run</button><button class="btn btn-sm btn-outline-warning me-1" @onclick="() => FailGate(execution.Id)">Fail gate</button><button class="btn btn-sm btn-outline-secondary" @onclick="() => Retry(execution.Id)">Retry</button></td></tr> }</tbody></table>
+}
+
+@code {
+    private readonly NewProject _newProject = new();
+    private readonly NewExecution _newExecution = new();
+    private IReadOnlyList<ProjectDto> _projects = [];
+    private IReadOnlyList<ExecutionDto> _executions = [];
+    private string? _error;
+
+    protected override async Task OnInitializedAsync() => await Load();
+
+    private async Task Load()
+    {
+        try
+        {
+            var client = HttpClientFactory.CreateClient("AgentStudioApi");
+            _projects = await client.GetFromJsonAsync<IReadOnlyList<ProjectDto>>("api/studio/projects") ?? [];
+            _executions = await client.GetFromJsonAsync<IReadOnlyList<ExecutionDto>>("api/studio/executions") ?? [];
+        }
+        catch (HttpRequestException ex) { _error = ex.Message; }
+    }
+
+    private async Task CreateProject()
+    {
+        var response = await HttpClientFactory.CreateClient("AgentStudioApi").PostAsJsonAsync("api/studio/projects", _newProject);
+        if (!response.IsSuccessStatusCode) { _error = await response.Content.ReadAsStringAsync(); return; }
+        _newProject.Name = string.Empty; _newProject.Description = string.Empty; await Load();
+    }
+
+    private async Task ApproveTarget()
+    {
+        if (!Guid.TryParse(_newExecution.AgentIdText, out var agentId)) { _error = "Agent id must be a GUID."; return; }
+        await Send("api/studio/approved-targets", new { projectId = _newExecution.ProjectId, workflow = _newExecution.Workflow, agentId, stages = Array.Empty<string>() });
+    }
+
+    private async Task CreateExecution()
+    {
+        if (!Guid.TryParse(_newExecution.AgentIdText, out var agentId)) { _error = "Agent id must be a GUID."; return; }
+        await Send("api/studio/executions", new { projectId = _newExecution.ProjectId, workflow = _newExecution.Workflow, agentId, stages = _newExecution.StagesText.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries) });
+    }
+
+    private Task Approve(Guid id) => Send($"api/studio/executions/{id}/approve", new { actor = "ui" });
+    private Task Run(Guid id) => Send($"api/studio/executions/{id}/run", null, HttpMethod.Post);
+    private Task FailGate(Guid id) => Send($"api/studio/executions/{id}/fail-gate", "UI quality gate failed");
+    private Task Retry(Guid id) => Send($"api/studio/executions/{id}/retry", null, HttpMethod.Post);
+
+    private async Task Send(string path, object? body, HttpMethod? method = null)
+    {
+        var client = HttpClientFactory.CreateClient("AgentStudioApi");
+        var response = method == HttpMethod.Post ? await client.PostAsync(path, null) : await client.PostAsJsonAsync(path, body);
+        if (!response.IsSuccessStatusCode) { _error = await response.Content.ReadAsStringAsync(); return; }
+        _error = null; await Load();
+    }
+
+    private sealed class NewProject { public string Name { get; set; } = string.Empty; public string Description { get; set; } = string.Empty; }
+    private sealed class NewExecution { public Guid ProjectId { get; set; } public string AgentIdText { get; set; } = string.Empty; public string Workflow { get; set; } = "feature"; public string StagesText { get; set; } = "specification,implementation"; }
+}

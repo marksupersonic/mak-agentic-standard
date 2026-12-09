@@ -9,9 +9,9 @@
 | Dominio y estados | pass | pruebas de `AgentStudioExecution` |
 | Persistencia | pass | SQLite, migración y `StudioRepositoryTests` |
 | Orquestador | pass | `DeterministicWorkflowExecutor` y prueba de workflow |
-| API | pass | `StudioApiIntegrationTests` |
-| UI | pass | `/studio` cargado en navegador, HTTP 200 |
-| Seguridad | pass | sin secretos y auditoría NuGet sin vulnerabilidades |
+| API | pass | `StudioApiIntegrationTests`: API key, targets aprobados, ejecución y gates |
+| UI | pass | `/studio` carga proyectos y ejecuciones con API client configurado |
+| Seguridad | pass | API key, política `HumanApprover`, sin secretos y auditoría NuGet limpia |
 | Revisión humana | pass | PR #15 aprobada y fusionada |
 
 ## Resultado

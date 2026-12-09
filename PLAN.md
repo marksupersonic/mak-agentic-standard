@@ -326,7 +326,7 @@ La ausencia de estos componentes es intencional. Sólo se incorporan después de
 
 Lee completamente este archivo antes de actuar. Inspecciona el repositorio y el entorno; no asumas que existen herramientas, versiones o integraciones. No modifiques repositorios ajenos al alcance.
 
-Ejecuta las fases en orden. Comienza por Fase 0 y Fase 1: crea y valida `mak-agentic-standard v0.1.0` antes de iniciar Agent Studio. Mantén el progreso, decisiones, riesgos y bloqueos en los artefactos correspondientes.
+Ejecuta las fases en orden. Las Fases 0–3 están completadas; cualquier evolución posterior requiere spec aprobada, ADR, quality gates y aprobación humana. Mantén el progreso, decisiones, riesgos y bloqueos en los artefactos correspondientes.
 
 Antes de cada cambio relevante:
 
@@ -341,7 +341,7 @@ No avances si un gate está fallando. No inventes credenciales, requisitos, endp
 
 ### Mensaje de arranque para Codex
 
-> Lee completamente `PLAN.md` y utilízalo como plan maestro de implementación. Inspecciona el repositorio y el entorno de desarrollo. Identifica prerrequisitos y ejecuta la Fase 0 y la Fase 1 respetando la arquitectura, las restricciones y los criterios de aceptación establecidos. Mantén actualizado el progreso en los artefactos del proyecto. No avances a la siguiente fase sin satisfacer los Quality Gates. Documenta las decisiones arquitectónicas mediante ADRs y solicita aprobación para cualquier desviación significativa del plan.
+> Lee completamente `PLAN.md` y utilízalo como plan maestro de implementación. Inspecciona el repositorio y el entorno de desarrollo. Respeta las specs, permisos, quality gates y aprobación humana. No avances a una fase posterior sin evidencia verificable. Documenta las decisiones arquitectónicas mediante ADRs y solicita aprobación para cualquier desviación significativa del plan.
 
 ## 13. Registro inicial de decisiones
 

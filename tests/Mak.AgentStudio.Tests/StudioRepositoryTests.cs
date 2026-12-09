@@ -36,6 +36,19 @@ public sealed class StudioRepositoryTests : IAsyncLifetime
         Assert.Equal(project.Id, reloaded.ProjectId);
     }
 
+    [Fact]
+    public async Task Target_must_be_explicitly_approved()
+    {
+        var repository = new SqliteStudioRepository(_db);
+        var agentId = Guid.NewGuid();
+
+        Assert.False(await repository.IsExecutionTargetApprovedAsync(agentId, "feature"));
+        await repository.ApproveExecutionTargetAsync(agentId, "feature", "human-reviewer");
+        await repository.SaveChangesAsync();
+
+        Assert.True(await repository.IsExecutionTargetApprovedAsync(agentId, "feature"));
+    }
+
     public async Task DisposeAsync()
     {
         await _db.DisposeAsync();

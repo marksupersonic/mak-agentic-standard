@@ -6,7 +6,6 @@
 | T002 | Crear dominio y máquina de estados | T001 | pruebas unitarias | done |
 | T003 | Crear casos de uso y puertos | T002 | pruebas de aplicación | done |
 | T004 | Implementar persistencia y evidencias | T003 | integración SQLite | done |
-| T004 | Implementar persistencia y evidencias | T003 | integración SQLite | bloqueada |
 | T005 | Implementar orquestador determinista | T003 | pruebas de workflow | done |
 | T006 | Implementar API y aprobaciones | T004, T005 | pruebas HTTP | done |
 | T007 | Implementar UI de proyectos y ejecuciones | T006 | build y página `/studio` | done |

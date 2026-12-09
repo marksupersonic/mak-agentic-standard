@@ -17,6 +17,26 @@ namespace Mak.AgentStudio.Infrastructure.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "10.0.9");
 
+            modelBuilder.Entity("Mak.AgentStudio.Infrastructure.ApprovedTargetRecord", b =>
+                {
+                    b.Property<Guid>("AgentId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Workflow")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("ApprovedAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ApprovedBy")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("AgentId", "Workflow");
+
+                    b.ToTable("ApprovedTargets");
+                });
+
             modelBuilder.Entity("Mak.AgentStudio.Infrastructure.ExecutionRecord", b =>
                 {
                     b.Property<Guid>("Id")
